@@ -1,7 +1,7 @@
-const { z } = require("zod")
+import { z } from "zod"
 
 // Funcion para validar mediante un schema Zod
-const validate = (schema) => (req, res, next) => {
+export const validate = (schema) => (req, res, next) => {
   try {
     // Si esta bien sige, si no va al catch
     schema.parse(req.body)
@@ -17,4 +17,3 @@ const validate = (schema) => (req, res, next) => {
   }
 }
 
-module.exports = { validate }

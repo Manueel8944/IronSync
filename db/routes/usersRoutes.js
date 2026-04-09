@@ -1,5 +1,5 @@
 import express from "express";
-import { register, login } from "../controllers/usuariosController.js";
+import { register, login } from "../controllers/usersController.js";
 import { validate } from "../middlewares/validateZod.js";
 import { registerSchema, loginSchema } from "../schemas/usersZod.js";
 

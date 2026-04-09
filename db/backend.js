@@ -4,12 +4,12 @@ import cors from "cors";
 import conectarDB from "./conection.js"; // Importante: Añadir .js
 
 // Rutas
-import achievementsRoutes from "./routes/achievementsRoutes.js";
-import postsRoutes from "./routes/postsRoutes.js";
-import ranksRoutes from "./routes/ranksRoutes.js";
-import routinesRoutes from "./routes/routinesRoutes.js";
 import usersRoutes from "./routes/usersRoutes.js";
-import workoutsRoutes from "./routes/workoutsRoutes.js";
+// import postsRoutes from "./routes/postsRoutes.js";
+// import routinesRoutes from "./routes/routinesRoutes.js";
+// import workoutsRoutes from "./routes/workoutsRoutes.js";
+import achievementsRoutes from "./routes/achievementsRoutes.js";
+import ranksRoutes from "./routes/ranksRoutes.js";
 
 dotenv.config();
 const app = express();
@@ -18,9 +18,9 @@ app.use(express.json());
 
 // Decidimos la URL de cada sección de rutas
 app.use("/api/users", usersRoutes);
-app.use("/api/workouts", workoutsRoutes);
-app.use("/api/routines", routinesRoutes);
-app.use("/api/posts", postsRoutes);
+// app.use("/api/workouts", workoutsRoutes);
+// app.use("/api/routines", routinesRoutes);
+// app.use("/api/posts", postsRoutes);
 app.use("/api/ranks", ranksRoutes);
 app.use("/api/achievements", achievementsRoutes);
 

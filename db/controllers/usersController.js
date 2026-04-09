@@ -1,6 +1,6 @@
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
-import Usuarios from "../models/usuarios.js";
+import Users from "../models/Users.js";
 
 let SALT_ROUNDS = 10;
 
@@ -11,7 +11,7 @@ export const register = async (req, res) => {
     let { nombre, email, password } = req.body;
 
     // Verificamos si el usuario ya existe (email repetido)
-    let usuarioExiste = await Usuarios.findOne({ email });
+    let usuarioExiste = await Users.findOne({ email });
 
     // Si existe error
     if (usuarioExiste) {
@@ -22,7 +22,7 @@ export const register = async (req, res) => {
     let hashedPassword = await bcrypt.hash(password, SALT_ROUNDS);
 
     // Creamos nuevo usuario
-    let nuevoUsuario = await Usuarios.create({
+    let nuevoUsuario = await Users.create({
       nombre,
       email,
       password: hashedPassword,
@@ -44,7 +44,7 @@ export const login = async (req, res) => {
     let { email, password } = req.body;
 
     // Buscamos el usuario
-    let usuario = await Usuarios.findOne({ email });
+    let usuario = await Users.findOne({ email });
 
     // Si no existe error
     if (!usuario) {
