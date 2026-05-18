@@ -8,14 +8,20 @@ let SALT_ROUNDS = 10;
 export const register = async (req, res) => {
   try {
     // Cojemos los datos del body
-    let { nombre, email, password } = req.body;
+    let { username, email, password } = req.body;
 
     // Verificamos si el usuario ya existe (email repetido)
     let usuarioExiste = await Users.findOne({ email });
 
+    let usernameExiste = await Users.findOne({ username });
+
     // Si existe error
     if (usuarioExiste) {
       return res.status(400).json({ message: "El email ya está registrado" });
+    }
+
+    if (usernameExiste) {
+      return res.status(400).json({ message: "El nombre de usuario ya está en uso" });
     }
 
     // Hasheamos la contraseña
@@ -23,7 +29,7 @@ export const register = async (req, res) => {
 
     // Creamos nuevo usuario
     let nuevoUsuario = await Users.create({
-      nombre,
+      username,
       email,
       password: hashedPassword,
     });
@@ -41,10 +47,10 @@ export const register = async (req, res) => {
 export const login = async (req, res) => {
   try {
     // Cojemos los datos del body
-    let { email, password } = req.body;
+    let { username, password } = req.body;
 
     // Buscamos el usuario
-    let usuario = await Users.findOne({ email });
+    let usuario = await Users.findOne({ username });
 
     // Si no existe error
     if (!usuario) {
