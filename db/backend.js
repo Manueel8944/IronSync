@@ -9,7 +9,8 @@ import usersRoutes from "./routes/usersRoutes.js";
 // import routinesRoutes from "./routes/routinesRoutes.js";
 // import workoutsRoutes from "./routes/workoutsRoutes.js";
 import achievementsRoutes from "./routes/achievementsRoutes.js";
-import ranksRoutes from "./routes/ranksRoutes.js";
+import ranksRoutes from "./routes/ranksRoutes.js"
+import exercisesRoutes from "./routes/exercisesRoutes.js";
 
 dotenv.config();
 const app = express();
@@ -23,6 +24,7 @@ app.use("/api/users", usersRoutes);
 // app.use("/api/posts", postsRoutes);
 app.use("/api/ranks", ranksRoutes);
 app.use("/api/achievements", achievementsRoutes);
+app.use("/api/exercises", exercisesRoutes);
 
 // Para que no se quede pillado el servidor si se llama a una ruta que no exista
 app.use((req, res) => {

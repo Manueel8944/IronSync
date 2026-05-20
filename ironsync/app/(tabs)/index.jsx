@@ -2,6 +2,7 @@ import { View, Text, TextInput, Pressable, Image, StyleSheet } from "react-nativ
 import { useRouter, Link } from "expo-router";
 import { useState } from "react";
 import { AntDesign, FontAwesome, Ionicons, MaterialCommunityIcons } from "@expo/vector-icons";
+import { Stack } from "expo-router";
 
 export default function Login() {
   const router = useRouter();
@@ -17,6 +18,12 @@ export default function Login() {
 
   return (
     <View style={{ flex: 1, justifyContent: "center", padding: 20, gap: 10, backgroundColor: "#090302" }}>
+      <Stack.Screen 
+        options={{ 
+          headerTitle: "",
+          headerLeft: () => null
+        }} 
+      />
 
       <Image
       source={require("../../assets/images/ironsync.webp")}

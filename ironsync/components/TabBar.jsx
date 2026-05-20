@@ -5,12 +5,12 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Svg, { Rect, Circle, Path } from "react-native-svg";
 
 const tabs = [
-  { name: "Feed", route: "/feed", icon: "feed" },
-  { name: "Amigos", route: "/amigos", icon: "amigos" },
-  { name: "Rutinas", route: "/rutinas", icon: "rutinas" },
-  { name: "Entreno", route: "/entreno", icon: "entreno" },
-  { name: "IA", route: "/ia", icon: "ia" },
-  { name: "Perfil", route: "/perfil", icon: "perfil" },
+  { name: "Feed", route: "/feedScreen", icon: "feed" },
+  { name: "Amigos", route: "/friendsScreen", icon: "amigos" },
+  { name: "Rutinas", route: "/routinesScreen", icon: "rutinas" },
+  { name: "Entreno", route: "/workoutScreen", icon: "entreno" },
+  { name: "IA", route: "/aiScreen", icon: "ia" },
+  { name: "Perfil", route: "/profileScreen", icon: "perfil" },
 ];
 
 const icons = {
@@ -49,11 +49,27 @@ const icons = {
   ),
   ia: (c) => (
     <Svg width={22} height={22} viewBox="0 0 24 24">
-      <Circle cx="12" cy="12" r="3" fill={c} />
-      <Path d="M12 3v2M12 19v2M3 12h2M19 12h2" stroke={c} strokeWidth="1.8" strokeLinecap="round" />
-      <Path d="M6.3 6.3l1.4 1.4M16.3 16.3l1.4 1.4M6.3 17.7l1.4-1.4M16.3 7.7l1.4-1.4" stroke={c} strokeWidth="1.5" strokeLinecap="round" />
+      {/* estrella principal */}
+      <Path
+        d="M12 2l2.2 6.2L20 10l-5.8 1.8L12 18l-2.2-6.2L4 10l5.8-1.8L12 2z"
+        fill={c}
+      />
+
+      {/* brillo pequeño */}
+      <Path
+        d="M18.5 3.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2z"
+        fill={c}
+        opacity={0.7}
+      />
+
+      {/* segundo brillo */}
+      <Path
+        d="M5.5 14.5l.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6.6-1.6z"
+        fill={c}
+        opacity={0.5}
+      />
     </Svg>
-  ),
+  ), 
   perfil: (c) => (
     <Svg width={22} height={22} viewBox="0 0 24 24">
       <Circle cx="12" cy="8" r="4" fill={c} />

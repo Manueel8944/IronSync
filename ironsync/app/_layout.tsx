@@ -11,7 +11,7 @@ const toastConfig = {
   success: (props: any) => (
     <View
       style={{
-        backgroundColor: "#0f0d0c",
+        backgroundColor: "#0b0b0b",
         borderLeftWidth: 4,
         borderLeftColor: "#c9ee01",
         padding: 14,

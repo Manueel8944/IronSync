@@ -9,7 +9,12 @@ export default function Layout() {
         contentStyle: { backgroundColor: "#090302" },
         headerTintColor: "#fff",    
         headerShadowVisible: false,  
-        headerTitle: "",         
+        headerTitleStyle: {
+          fontWeight: "700",
+          fontSize: 20, // Un tamaño estilizado para el título
+        },
+        headerBackTitle: "",
+        animation: "none"        
       }}
     />
   );

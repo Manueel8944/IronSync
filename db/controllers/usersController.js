@@ -80,7 +80,7 @@ export const login = async (req, res) => {
 
     // Respuesta con el mensaje de exito, el rol, y el token (Mando el rol porque tuve problemas para decodificar el token en el front para el acceso de la vista de admin)
     res.json({
-      message: "Login correcto",
+      message: "Inicio de sesión correcto",
       rol: usuario.rol,
       token,
     });
