@@ -1,15 +1,16 @@
 import Posts from "../models/Posts.js";
 import Users from "../models/Users.js";
+import Friendships from "../models/Friendships.js";
 
 const POST_POPULATE = [
   {
     path: "userId",
-    model: "Users", 
+    model: "Users",
     select: "username xp profilePicture",
   },
   {
     path: "comments.userId",
-    model: "Users", 
+    model: "Users",
     select: "username",
   },
 ];
@@ -61,8 +62,18 @@ export const getFeed = async (req, res) => {
 // Feed de amigos
 export const getFriendsFeed = async (req, res) => {
   try {
-    const user = await Users.findById(req.user.id).select("friends").lean();
-    const allowedUsers = [...(user?.friends ?? []), req.user.id];
+    const myId = String(req.user.id);
+
+    const accepted = await Friendships.find({
+      $or: [{ requester: myId }, { recipient: myId }],
+      status: "accepted",
+    }).lean();
+
+    const friendIds = accepted.map((f) =>
+      String(f.requester) === myId ? f.recipient : f.requester,
+    );
+
+    const allowedUsers = [...friendIds, myId];
 
     const page = Math.max(1, parseInt(req.query.page) || 1);
     const limit = Math.min(50, parseInt(req.query.limit) || 20);
@@ -213,9 +224,9 @@ export const getPostById = async (req, res) => {
     const post = await Posts.findById(req.params.postId)
       .populate(POST_POPULATE)
       .lean();
- 
+
     if (!post) return res.status(404).json({ message: "Post no encontrado" });
- 
+
     res.json(formatPost(post, req.user.id));
   } catch (err) {
     res.status(500).json({ message: err.message });
