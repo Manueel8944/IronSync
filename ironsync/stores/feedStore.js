@@ -12,8 +12,8 @@ export const useFeedStore = create((set, get) => ({
   hasMore: true,
   loading: false,
   refreshing: false,
-  actionLoading: {}, 
-  tab: "global",   
+  actionLoading: {},
+  tab: "global",
 
   // Auth helper
   getAuthHeaders: () => {
@@ -29,9 +29,7 @@ export const useFeedStore = create((set, get) => ({
     set({ loading: true, tab });
     try {
       const endpoint =
-        tab === "friends"
-          ? `${BASE_URL}/posts/friends`
-          : `${BASE_URL}/posts`;
+        tab === "friends" ? `${BASE_URL}/posts/friends` : `${BASE_URL}/posts`;
 
       const { data } = await axios.get(endpoint, {
         params: { page, limit: 20 },
@@ -44,7 +42,11 @@ export const useFeedStore = create((set, get) => ({
         hasMore: data.pagination.hasMore,
       }));
     } catch (error) {
-      Toast.show({ type: "error", text1: "Error", text2: "Error al cargar el posts" });
+      Toast.show({
+        type: "error",
+        text1: "Error",
+        text2: "Error al cargar el posts",
+      });
     } finally {
       set({ loading: false });
     }
@@ -58,7 +60,13 @@ export const useFeedStore = create((set, get) => ({
   },
 
   // crear post
-  createPost: async ({ content, mediaUrl, workoutId, workoutSnapshot, visibility }) => {
+  createPost: async ({
+    content,
+    mediaUrl,
+    workoutId,
+    workoutSnapshot,
+    visibility,
+  }) => {
     try {
       const { data } = await axios.post(
         `${BASE_URL}/posts`,
@@ -66,8 +74,15 @@ export const useFeedStore = create((set, get) => ({
         get().getAuthHeaders(),
       );
 
-      set((s) => ({ posts: [data, ...s.posts] }));
-      Toast.show({ type: "success", text1: "Publicado", text2: "Post creado correctamente" });
+      set((s) => {
+        if (s.tab === "global" && visibility === "friends") return s; // no mostrar
+        return { posts: [data, ...s.posts] };
+      });
+      Toast.show({
+        type: "success",
+        text1: "Publicado",
+        text2: "Post creado correctamente",
+      });
       return data;
     } catch (error) {
       const msg = error.response?.data?.message ?? "Error al crear el post";
@@ -84,7 +99,11 @@ export const useFeedStore = create((set, get) => ({
       await axios.delete(`${BASE_URL}/posts/${postId}`, get().getAuthHeaders());
 
       set((s) => ({ posts: s.posts.filter((p) => p._id !== postId) }));
-      Toast.show({ type: "success", text1: "Eliminado", text2: "Post eliminado" });
+      Toast.show({
+        type: "success",
+        text1: "Eliminado",
+        text2: "Post eliminado",
+      });
     } catch (error) {
       const msg = error.response?.data?.message ?? "Error al eliminar el post";
       Toast.show({ type: "error", text1: "Error", text2: msg });
@@ -126,7 +145,11 @@ export const useFeedStore = create((set, get) => ({
             : p,
         ),
       }));
-      Toast.show({ type: "error", text1: "Error", text2: "No se pudo registrar el like" });
+      Toast.show({
+        type: "error",
+        text1: "Error",
+        text2: "No se pudo registrar el like",
+      });
     }
   },
 
@@ -171,7 +194,8 @@ export const useFeedStore = create((set, get) => ({
         ),
       }));
     } catch (error) {
-      const msg = error.response?.data?.message ?? "Error al eliminar comentario";
+      const msg =
+        error.response?.data?.message ?? "Error al eliminar comentario";
       Toast.show({ type: "error", text1: "Error", text2: msg });
     }
   },
