@@ -56,18 +56,9 @@ export default function RootLayout() {
     <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
       <Stack
         screenOptions={{
-          headerStyle: { backgroundColor: "#090302" }, 
-          contentStyle: { backgroundColor: "#090302" }, 
-          headerTintColor: "#fff", 
-          headerShadowVisible: false,
-          headerTitle: "", 
+          headerShown: false
         }}
-      >
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        
-        <Stack.Screen name="modal" options={{ presentation: 'modal' }} />
-        
-      </Stack>
+      />
       <Toast config={toastConfig} topOffset={60} />
       <StatusBar style="auto" />
     </ThemeProvider>

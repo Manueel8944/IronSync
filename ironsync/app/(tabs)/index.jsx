@@ -1,7 +1,7 @@
 import { View, Text, TextInput, Pressable, Image, StyleSheet } from "react-native";
 import { useRouter, Link } from "expo-router";
 import { useState } from "react";
-import { AntDesign, FontAwesome, Ionicons, MaterialCommunityIcons } from "@expo/vector-icons";
+import { AntDesign, FontAwesome, FontAwesome5, Ionicons, MaterialCommunityIcons } from "@expo/vector-icons";
 import { Stack } from "expo-router";
 
 export default function Login() {
@@ -11,100 +11,118 @@ export default function Login() {
   const [password, setPassword] = useState("");
 
   const handleLogin = () => {
-    console.log("Login:", email, password);
-
     router.push("/registerScreen");
   };
 
   return (
     <View style={{ flex: 1, justifyContent: "center", padding: 20, gap: 10, backgroundColor: "#090302" }}>
-      <Stack.Screen 
-        options={{ 
-          headerTitle: "",
-          headerLeft: () => null
-        }} 
-      />
 
+      {/* logo */}
       <Image
-      source={require("../../assets/images/ironsync.webp")}
-      style={{ width: 250, height: 250, alignSelf: "center" }}
+        source={require("../../assets/images/ironsync.webp")}
+        style={{ width: 300, height: 200, alignSelf: "center"}}
       />
 
+      <View style={styles.welcomeContainer}>
+        <View style={styles.yellowLine} />
+        <Text style={styles.sloganText}>
+          TU CAMINO. TU RITMO. TUS RESULTADOS.
+        </Text>
+      </View>
+
+      {/* columnas de caracteridticas */}
+      <View style={styles.featuresRow}>
+        <View style={styles.featureColumn}>
+          <MaterialCommunityIcons name="dumbbell" size={28} color="#c9ee01" />
+          <Text style={styles.featureTitle}>ENTRENA</Text>
+          <Text style={styles.featureSubtitle}>CON PROPÓSITO</Text>
+        </View>
+
+        <View style={styles.dividerVertical} />
+
+        <View style={styles.featureColumn}>
+          <FontAwesome5 name="trending-up" size={24} color="#c9ee01" />
+          <Text style={styles.featureTitle}>SUPERA</Text>
+          <Text style={styles.featureSubtitle}>TUS LÍMITES</Text>
+        </View>
+
+        <View style={styles.dividerVertical} />
+
+        <View style={styles.featureColumn}>
+          <FontAwesome name="trophy" size={28} color="#c9ee01" />
+          <Text style={styles.featureTitle}>ALCANZA</Text>
+          <Text style={styles.featureSubtitle}>TU MEJOR VERSIÓN</Text>
+        </View>
+      </View>
+
+      {/* botones principales */}
       <Pressable
         onPress={() => router.push("/loginScreen")}
-        style={{ backgroundColor: "#c9ee01", padding: 12, borderRadius: 20 }}
+        style={{ backgroundColor: "#c9ee01", padding: 12, borderRadius: 20, marginTop: 10 }}
       >
-        <Text style={{ color: "black", textAlign: "center" }}>
+        <Text style={{ color: "black", textAlign: "center", fontWeight: "bold" }}>
           Iniciar sesión
         </Text>
       </Pressable>
 
       <Pressable
         onPress={() => router.push("/registerScreen")}
-        style={{ backgroundColor: "#727272", padding: 12, borderRadius: 20 }}
+        style={{ backgroundColor: "#333", padding: 12, borderRadius: 20 }}
       >
-        <Text style={{ color: "white", textAlign: "center" }}>
+        <Text style={{ color: "white", textAlign: "center", fontWeight: "bold" }}>
           Registrarse
         </Text>
       </Pressable>
-
-      <View style={styles.dividerRow}>
-        <View style={styles.dividerLine} />
-        <Text style={styles.dividerText}>o continúa con</Text>
-        <View style={styles.dividerLine} />
-      </View>
-
-      <View style={styles.socialRow}>
-        <Pressable style={styles.socialBtn}>
-          <Ionicons name="logo-google" size={18} color="rgba(255,255,255,0.6)" />
-          <Text style={styles.socialBtnText}>Google</Text>
-        </Pressable>
-
-        <Pressable style={styles.socialBtn}>
-          <Ionicons name="logo-apple" size={18} color="rgba(255,255,255,0.6)" />
-          <Text style={styles.socialBtnText}>Apple</Text>
-        </Pressable>
-      </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  dividerRow: {
-    flexDirection: "row",
+  welcomeContainer: {
     alignItems: "center",
-    gap: 12,
+    marginVertical: 15,
+  },
+  yellowLine: {
+    width: 40,
+    height: 3,
+    backgroundColor: "#c9ee01",
     marginVertical: 10,
   },
-  dividerLine: {
-    flex: 1,
-    height: 1,
-    backgroundColor: "rgba(255,255,255,0.08)",
-  },
-  dividerText: {
+  sloganText: {
+    color: "rgba(255, 255, 255, 0.7)",
     fontSize: 11,
-    color: "rgba(255,255,255,0.25)",
-    letterSpacing: 1,
+    fontWeight: "bold",
+    letterSpacing: 1.5,
+    textAlign: "center",
   },
-  socialRow: {
+  featuresRow: {
     flexDirection: "row",
-    gap: 12,
+    justifyContent: "space-around",
+    alignItems: "center",
+    marginVertical: 20,
+    paddingHorizontal: 10,
   },
-  socialBtn: {
+  featureColumn: {
     flex: 1,
-    flexDirection: "row",
-    gap: 8,
     alignItems: "center",
-    justifyContent: "center",
-    paddingVertical: 13,
-    backgroundColor: "rgba(255,255,255,0.05)",
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.1)",
-    alignItems: "center",
+    gap: 4,
   },
-  socialBtnText: {
-    color: "rgba(255,255,255,0.6)",
-    fontSize: 13,
-  }
+  featureTitle: {
+    color: "#ffffff",
+    fontSize: 11,
+    fontWeight: "bold",
+    marginTop: 5,
+    letterSpacing: 0.5,
+  },
+  featureSubtitle: {
+    color: "rgba(255, 255, 255, 0.5)",
+    fontSize: 8,
+    fontWeight: "600",
+    textAlign: "center",
+  },
+  dividerVertical: {
+    width: 1,
+    height: 40,
+    backgroundColor: "rgba(255, 255, 255, 0.2)",
+  },
 });

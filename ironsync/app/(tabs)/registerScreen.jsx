@@ -5,11 +5,12 @@ import { useState } from "react";
 import Toast from "react-native-toast-message";
 import { useAuthStore } from "../../stores/authStore.js";
 import { Stack } from "expo-router";
-import api from "../../services/api";
+import BackHeader from "../../components/BackHeader";
 
 export default function Register() {
   const router = useRouter();
   const login = useAuthStore((state) => state.login)
+  const register = useAuthStore((state) => state.register);
 
   const [username, setUserName] = useState("");
   const [email, setEmail] = useState("");
@@ -22,60 +23,48 @@ export default function Register() {
   }
 
   const handleRegister = async () => {
-    if (username === "" || email === "" || password === "") {
-      resetInputFields()
+    if (!username || !email || !password) {
+      resetInputFields();
+
       Toast.show({
         type: "error",
         text1: "ERROR",
         text2: "Por favor, completa todos los campos",
       });
+
       return;
     }
 
     try {
-      await api.post("/users/register", {
-        username,
-        email,
-        password,
-      });
-
-      const loginRes = await api.post("/users/login", {
-        username,
-        password,
-      });
-
-      login(loginRes.data.token);
+      const result = await register(username, email, password);
 
       Toast.show({
         type: "success",
         text1: "Cuenta creada",
-        text2: "Inicio de sesión correcto",
+        text2: result.message,
       });
 
       resetInputFields();
+
+      await login(username, password);
       router.push("/feedScreen");
     } catch (error) {
       resetInputFields();
-
-      console.log(error);
 
       Toast.show({
         type: "error",
         text1: "Error",
         text2:
-          error.response.data.errors?.[0]?.mensaje || error.response.data.message,
+          error.response?.data?.errors?.[0]?.mensaje ||
+          error.response?.data?.message ||
+          "Error en el registro",
       });
     }
   };
 
   return (
     <View style={{ flex: 1, justifyContent: "center", padding: 20, gap: 10, backgroundColor: "#090302" }}>
-      <Stack.Screen 
-        options={{ 
-          headerTitle: "",
-          headerLeft: () => null
-        }} 
-      />
+      <BackHeader />
 
       <Image
       source={require("../../assets/images/ironsync.webp")}

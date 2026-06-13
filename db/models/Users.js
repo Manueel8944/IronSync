@@ -6,13 +6,12 @@ const userSchema = new mongoose.Schema({
   password: { type: String, required: true },
   weight: { type: Number },
   birthday: { type: Date },
-  profile: {
-    avatar: { type: String },
-    bio: { type: String },
-    xp: { type: Number, default: 0 },
-    rank: { type: String }
-  },
-  friends: [{ type: mongoose.Schema.Types.ObjectId, ref: "Users" }],
+  bio: { type: String },
+  xp: { type: Number, default: 0 },
+  totalVolume: { type: Number, default: 0 },
+  workoutsCount: { type: Number, default: 0 },
+  streak: { type: Number, default: 0 },
+  lastWorkoutDate: { type: Date },
   achievements: [
     {
       idAchievement: { type: String },

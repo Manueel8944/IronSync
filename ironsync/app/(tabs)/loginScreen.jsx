@@ -5,7 +5,7 @@ import { useState } from "react";
 import Toast from "react-native-toast-message";
 import { useAuthStore } from "../../stores/authStore.js";
 import { Stack } from "expo-router";
-import api from "../../services/api";
+import BackHeader from "../../components/BackHeader";
 
 export default function Login() {
   const router = useRouter();
@@ -20,8 +20,7 @@ export default function Login() {
   }
 
   const handleLogin = async () => {
-    if (username === "" || password === "") {
-      resetInputFields()
+    if (!username || !password) {
       Toast.show({
         type: "error",
         text1: "ERROR",
@@ -30,51 +29,30 @@ export default function Login() {
       return;
     }
 
-    try {
-      const { data } = await api.post("/users/login", {
-        username,
-        password,
-      });
+    const result = await login(username, password);
 
-      login(data.token);
-
+    if (!result.success) {
       Toast.show({
-        type: "success",
-        text1: "Correcto",
-        text2: data.message,
+        type: "error",
+        text1: "Error",
+        text2: result.message,
       });
-
-      resetInputFields()
-
-      router.push("/feedScreen");
-    } catch (error) {
-      resetInputFields()
-      console.log(error);
-
-      if (error.response) {
-        Toast.show({
-          type: "error",
-          text1: "Error",
-          text2: error.response.data.errors?.[0]?.mensaje || error.response.data.message,
-        });
-      } else {
-        Toast.show({
-          type: "error",
-          text1: "Error",
-          text2: "Error conectando con el servidor",
-        });
-      }
+      return;
     }
+
+    Toast.show({
+      type: "success",
+      text1: "Correcto",
+      text2: result.message,
+    });
+
+    resetInputFields();
+    router.push("/feedScreen");
   };
 
   return (
     <View style={{ flex: 1, justifyContent: "center", padding: 20, gap: 10, backgroundColor: "#090302" }}>
-      <Stack.Screen 
-        options={{ 
-          headerTitle: "",
-          headerLeft: () => null
-        }} 
-      />
+      <BackHeader />
 
       <Image
       source={require("../../assets/images/ironsync.webp")}

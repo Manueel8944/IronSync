@@ -1,5 +1,6 @@
 import Achievements from "../models/Achievements.js";
 
+// Listar todos los logros
 export const getAllAchievements = async (req, res) => {
   try {
     const achievements = await Achievements.find();

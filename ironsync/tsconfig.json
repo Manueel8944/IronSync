@@ -13,5 +13,5 @@
     "**/*.tsx",
     ".expo/types/**/*.ts",
     "expo-env.d.ts"
-, "app/(tabs)/workoutScreen.jsx", "app/(tabs)/routinesScreen.jsx", "app/(tabs)/profileScreen.jsx", "app/(tabs)/aiScreenjsx"  ]
+, "app/(tabs)/workoutScreen.jsx", "app/(tabs)/routinesScreen.jsx", "app/(tabs)/profileScreen.jsx", "app/(tabs)/aiScreenjsx", "components/backHeader.jsx"  ]
 }

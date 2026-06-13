@@ -2,7 +2,8 @@ import React from "react";
 import { View, Text, StyleSheet, Pressable } from "react-native";
 import { usePathname, useRouter } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import Svg, { Rect, Circle, Path } from "react-native-svg";
+import Svg, { Rect, Circle, Path } from "react-native-svg"
+import WorkoutBanner from "./WorkoutBanner";
 
 const tabs = [
   { name: "Feed", route: "/feedScreen", icon: "feed" },
@@ -49,20 +50,17 @@ const icons = {
   ),
   ia: (c) => (
     <Svg width={22} height={22} viewBox="0 0 24 24">
-      {/* estrella principal */}
       <Path
         d="M12 2l2.2 6.2L20 10l-5.8 1.8L12 18l-2.2-6.2L4 10l5.8-1.8L12 2z"
         fill={c}
       />
 
-      {/* brillo pequeño */}
       <Path
         d="M18.5 3.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2z"
         fill={c}
         opacity={0.7}
       />
 
-      {/* segundo brillo */}
       <Path
         d="M5.5 14.5l.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6.6-1.6z"
         fill={c}
@@ -106,7 +104,10 @@ export default function TabBar() {
   const insets = useSafeAreaInsets();
 
   return (
-    <View style={[styles.container, { paddingBottom: insets.bottom + 10 }]}>
+    <>
+    <WorkoutBanner />
+
+    <View style={[styles.container, { paddingBottom: insets.bottom + 11 }]}>
       {tabs.map((tab) => {
         const active = pathname.startsWith(tab.route);
 
@@ -120,6 +121,7 @@ export default function TabBar() {
         );
       })}
     </View>
+    </>
   );
 }
 
